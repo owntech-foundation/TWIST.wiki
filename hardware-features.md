@@ -1,30 +1,92 @@
-# Spin features
+# Twist features
 
-The SPIN board focuses on delivering a simple and elegant solution for power electronics control specifically or very high-precision measurements and PWM generation in general. This page explains the features of the board, its schematics and pins.
+The TWIST board provides a fully integrated fast prototyping platform for anyone wishing to start learning and/or developing in power electronics. Its multiple features are explained in this page. 
 
-## Board sub-systems
+## Board sub-systems Overview
 
 There are 4 main sub systems inside the SPIN board.
 
-- The USB connection and its protection
-- The LDO
-- The JTAG
-- The Microcontroller
+- The Spin which you can know more about in its repository
+- The Communication Block
+- The Power Block
+- The Measurement Blocks (High and Low Side)
+- The Connectors (High and Low Side)
+- The Feeder Block
 
 The image below illustrates their interconnection.
 
 ```mermaid
-graph LR
-    subgraph ide1 [SPIN]
-    B[USB] --> C[Protection]    
-    C --> |Data| E    
-    C --> |+5V| D[LDO]
-    D --> |+3.3V| E[Micro-Controller]
-    F[JTAG] --> E
-    end
+flowchart TB
+    subgraph TWIST
+      direction TB
+      B <--> |Data| A[Communication Block]    
+      B[Spin] --> |PWM| C1[Power Block]
+      D --> |Signals| B
+      E --> |Signals| B
+      C1 <-.-> |Power| D[High-Side Meas. Block]
+      C1 <-.-> |Power| E[Low-Side Meas. Block]
+      J[Feeder] 
+      D <-.-> |Power| F[High-Side Connector]    
+      E <-.-> |Power| G[Low-Side Connector]
+end
 ```
 
-### The USB Connection and protection
+These blocks can be seen on the photo of the TWIST below. 
+
+![twist_board_and_sub_blocks](uploads/63842691b82ad53ae3d45e5ff1d1a36b/twist_board_and_sub_blocks.png "View of the twist board and its sub-blocks")
+
+_View of the twist board and its sub-blocks_
+
+### The Communication Block
+
+The communication block deploys an unique communication architecture currently under development at LAAS-CNRS. Combining multiple solutions for exchanging information between two power conveters, this block allows the user to deploy a daisy chain and coordinate multiple power converters.
+
+![twist_communication_daisy_chain](uploads/7f206f78e20d80f6264f87614579f909/twist_communication_daisy_chain.png "Three TWIST boards connected in a Communication and Power Daisy Chain")
+
+_Three TWIST boards connected in a Communication and Power Daisy Chain_
+
+The RJ45 connector deploys 4 different types of communication methods: 
+
+* A slow communication via CAN Bus
+* A fast communication via RS485 and ModBus
+* An ultra-fast analog communication
+* A sync signal
+
+Its schematic is shown in the image below. 
+
+![RJ45_cable_connection_twist](uploads/bcb8171e6f9e3e279bad4d466a827f05/RJ45_cable_connection_twist.png "Schematic of the RJ45 connector used in the communication block")
+
+_Schematic of the RJ45 connector used in the communication block_
+
+The CAN bus implementation is based on a similar implementation done by LibreSolar in their power converters (a big thanks to Marin Jager). 
+
+![libre_solar_can_bus_implementation](uploads/7032473dd3c19ed4d328dffbaab5b485/libre_solar_can_bus_implementation.png "The schematics of the CAN bus implementation done by LibreSolar") 
+
+_The schematics of the CAN bus implementation done by LibreSolar_
+
+The RS485 communication allows the power converters to exchange data on a much faster pace, typically using it in their inner control loops. 
+
+![RS485_implementation_twist](uploads/49412e0fe401fbd609a0f03524486b58/RS485_implementation_twist.png "The schematics of the RS485 implementation")
+
+_The schematics of the RS485 implementation_
+
+For a much faster current sharing capabilities, an analog bus sharing bus is also available. 
+
+![analog_current_sharing_implementation_twist](uploads/ee601bc7f7a4948d86caca927b754bb5/analog_current_sharing_implementation_twist.png "Schematic of the analog current control")
+
+_Schematic of the analog current control (simulation available here_ _https://tinyurl.com/mtt5xsmv__)_
+
+This implementation allows the highest current to yielding block to control the bus and provide its current value to the others. This value can then, in turn be used by other blocks to control their own current/voltage.
+
+### The Power Block
+
+### The Measurement Block
+
+### The Connectors
+
+### The Feeder Block
+
+### 
 
 Using a classic USB-C connector, this part allows the user to connect to the computer to either send data and/or power the SPIN board.
 
@@ -124,15 +186,15 @@ Finally, the MCU will be detailed below by exposing its pins and their functions
 
 ## Pins and roles
 
-The SPIN board gives access to all but one pin of the STM32G474RE. The pins, their names and functions are detailed in the image below. 
+The SPIN board gives access to all but one pin of the STM32G474RE. The pins, their names and functions are detailed in the image below.
 
 ![schematic_castellated_holes_spin_board](uploads/2b141bb75b5bdb171e031517f9246375/schematic_castellated_holes_spin_board.png "Detail of the pins available at the castellated hole edges of the SPIN board and its inner holes on the right ")
 
 _Detail of the pins available at the castellated hole edges of the SPIN board and its inner holes on the right_
 
-There are several groups of pins available at the edges of the board. Notice that ground pins are regularly connected. This guaranteed a good signal integrity on the board. Also notice that the SPIN board comes with inner holes which can be connected to unlock extra features. 
+There are several groups of pins available at the edges of the board. Notice that ground pins are regularly connected. This guaranteed a good signal integrity on the board. Also notice that the SPIN board comes with inner holes which can be connected to unlock extra features.
 
-The holes are mainly used for: 
+The holes are mainly used for:
 
 * HRTIM PWM pins: available at the `HRTIM_CHXX` pins
 * Measurement pins: These pins are the input ports of the microcontroller ADCs. In the current implementation ADC1 and ADC2 are available. Other ADCs will be made available on the longer term, but their pins are already accessible.
