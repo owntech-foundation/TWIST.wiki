@@ -74,7 +74,7 @@ For a much faster current sharing capabilities, an analog bus sharing bus is als
 
 ![analog_current_sharing_implementation_twist](uploads/ee601bc7f7a4948d86caca927b754bb5/analog_current_sharing_implementation_twist.png "Schematic of the analog current control")
 
-_Schematic of the analog current control (simulation available here_ _https://tinyurl.com/mtt5xsmv\\\\\\\\\\\\\\\_\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\_)\\\\\\\\\\\\\\\\_
+_Schematic of the analog current control (simulation available here_ _https://tinyurl.com/mtt5xsmv\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\_\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\_)\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\_
 
 This implementation allows the highest current to yielding block to control the bus and provide its current value to the others. This value can then, in turn be used by other blocks to control their own current/voltage.
 
@@ -142,6 +142,21 @@ The battery connected to leg 1 in the example above is 24V and the battery conne
 Notice that to operate in AC mode, the special Neutral to Ground swich (TN_GND) **must be OFF** to allow the neutral to float.
 
 ## The Measurement Block
+
+Power control requires accurate measurements. The TWIST board has 6 different measurements which allow full visibility of its power flow: 
+| Measurement | Sensor Technology | Sensibility | Signal Bandwidth | Component reference |
+|-------------|-------------------|-------------|------------------|---------------------|
+| Leg 1 Low-side Voltage | Voltage divider and isolation amplifier | +/- 80V | \~kHz |  |
+| Leg 1 Low-side Current | 1MHz +/- 20A Isolated Hall effect sensor | +/- 10A | 200kHz |  |
+| Leg 2 Low-side Voltage | Voltage divider and isolation amplifier | +/- 80V | \~kHz |  |
+| Leg 2 Low-side Current | 1MHz +/- 20A Isolated Hall effect sensor | +/- 10A | 200kHz |  |
+| High-side Voltage | Voltage divider and isolation amplifier | +120V | \~kHz | AMC1311 |
+| High-side Current | 120kHz +/- 20A Isolated Hall effect sensor | +/- 20A | \~kHz | ACS712-20A |
+| Leg 1 Temperature | Thermistor-based temperature sensor | <span dir="">-40 to 110°C</span> | Hz |  |
+| Leg 2 Temperature | <span dir="">Thermistor-based temperature sensor</span> | -40 to 110°C | Hz |  |
+
+
+  
 
 ## The Connectors
 
