@@ -1,6 +1,6 @@
 # Twist features
 
-The TWIST board provides a fully integrated fast prototyping platform for anyone wishing to start learning and/or developing in power electronics. Its multiple features are explained in this page. 
+The TWIST board provides a fully integrated fast prototyping platform for anyone wishing to start learning and/or developing in power electronics. Its multiple features are explained in this page.
 
 ## Board sub-systems Overview
 
@@ -31,7 +31,7 @@ flowchart TB
 end
 ```
 
-These blocks can be seen on the photo of the TWIST below. 
+These blocks can be seen on the photo of the TWIST below.
 
 ![twist_board_and_sub_blocks](uploads/63842691b82ad53ae3d45e5ff1d1a36b/twist_board_and_sub_blocks.png "View of the twist board and its sub-blocks")
 
@@ -45,40 +45,63 @@ The communication block deploys an unique communication architecture currently u
 
 _Three TWIST boards connected in a Communication and Power Daisy Chain_
 
-The RJ45 connector deploys 4 different types of communication methods: 
+The RJ45 connector deploys 4 different types of communication methods:
 
 * A slow communication via CAN Bus
 * A fast communication via RS485 and ModBus
 * An ultra-fast analog communication
 * A sync signal
 
-Its schematic is shown in the image below. 
+Its schematic is shown in the image below.
 
 ![RJ45_cable_connection_twist](uploads/bcb8171e6f9e3e279bad4d466a827f05/RJ45_cable_connection_twist.png "Schematic of the RJ45 connector used in the communication block")
 
 _Schematic of the RJ45 connector used in the communication block_
 
-The CAN bus implementation is based on a similar implementation done by LibreSolar in their power converters (a big thanks to Marin Jager). 
+The CAN bus implementation is based on a similar implementation done by LibreSolar in their power converters (a big thanks to Marin Jager).
 
-![libre_solar_can_bus_implementation](uploads/7032473dd3c19ed4d328dffbaab5b485/libre_solar_can_bus_implementation.png "The schematics of the CAN bus implementation done by LibreSolar") 
+![libre_solar_can_bus_implementation](uploads/7032473dd3c19ed4d328dffbaab5b485/libre_solar_can_bus_implementation.png "The schematics of the CAN bus implementation done by LibreSolar")
 
 _The schematics of the CAN bus implementation done by LibreSolar_
 
-The RS485 communication allows the power converters to exchange data on a much faster pace, typically using it in their inner control loops. 
+The RS485 communication allows the power converters to exchange data on a much faster pace, typically using it in their inner control loops.
 
 ![RS485_implementation_twist](uploads/49412e0fe401fbd609a0f03524486b58/RS485_implementation_twist.png "The schematics of the RS485 implementation")
 
 _The schematics of the RS485 implementation_
 
-For a much faster current sharing capabilities, an analog bus sharing bus is also available. 
+For a much faster current sharing capabilities, an analog bus sharing bus is also available.
 
 ![analog_current_sharing_implementation_twist](uploads/ee601bc7f7a4948d86caca927b754bb5/analog_current_sharing_implementation_twist.png "Schematic of the analog current control")
 
-_Schematic of the analog current control (simulation available here_ _https://tinyurl.com/mtt5xsmv__)_
+_Schematic of the analog current control (simulation available here_ _https://tinyurl.com/mtt5xsmv_\_)\_
 
 This implementation allows the highest current to yielding block to control the bus and provide its current value to the others. This value can then, in turn be used by other blocks to control their own current/voltage.
 
 ### The Power Block
+
+Power conversion is the main feature of the twist board. To achieve a re-programmable and flexible power conversion, the twist board uses a special architecture called dual synchronous buck. The circuit below introduces its main components: 
+
+![twist_power_block_circuit](uploads/ba8520392ccb23bae653d014290a6b55/twist_power_block_circuit.png "Circuit diagram of the power block")
+
+_Circuit diagram of the power block_
+
+This architecture has a high voltage and a low voltage side. On the low side, the converter features two channels, which are then connected in parallel on the high side. This high-side connection allows four main conversion functions :
+
+* Buck mode : Power goes from the low to the high side
+* Boost mode : Power goes from the high to the low side
+* Independent buck-boost mode : Power can go from leg 1 to leg 2 and vice-versa
+* AC mode : Both legs are used together to create a sine wave
+
+### Buck mode
+
+When connected in buck mode, the converter drives power from a high-voltage (up to 100V) source to a low-voltage sink. The image below gives the example of a PV battery charger in buck mode. 
+
+![twist_board_buck_mode](uploads/a7a93897bffacd626fc16470c6a636c5/twist_board_buck_mode.png "Twist board in buck mode")
+
+ 
+
+    
 
 ### The Measurement Block
 
