@@ -74,7 +74,7 @@ For a much faster current sharing capabilities, an analog bus sharing bus is als
 
 ![analog_current_sharing_implementation_twist](uploads/ee601bc7f7a4948d86caca927b754bb5/analog_current_sharing_implementation_twist.png "Schematic of the analog current control")
 
-_Schematic of the analog current control (simulation available here_ _https://tinyurl.com/mtt5xsmv\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\_\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\_)\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\_
+_Schematic of the analog current control (simulation available here_ _https://tinyurl.com/mtt5xsmv\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\_\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\_)\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\_
 
 This implementation allows the highest current to yielding block to control the bus and provide its current value to the others. This value can then, in turn be used by other blocks to control their own current/voltage.
 
@@ -155,6 +155,7 @@ Power control requires accurate measurements. The TWIST board has 6 different me
 | Leg 1 Temperature | Thermistor-based temperature sensor | <span dir="">-40 to 110°C</span> | Hz |  |
 | Leg 2 Temperature | <span dir="">Thermistor-based temperature sensor</span> | -40 to 110°C | Hz |  |
 
+All measurements are conditioned and boosted by an operational amplifier that sends the raw signal from the sensor to the Spin board.  
 
 ## The Connectors
 
