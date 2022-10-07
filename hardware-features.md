@@ -74,7 +74,7 @@ For a much faster current sharing capabilities, an analog bus sharing bus is als
 
 ![analog_current_sharing_implementation_twist](uploads/ee601bc7f7a4948d86caca927b754bb5/analog_current_sharing_implementation_twist.png "Schematic of the analog current control")
 
-_Schematic of the analog current control (simulation available here_ _https://tinyurl.com/mtt5xsmv\_\\\_)\\_
+_Schematic of the analog current control (simulation available here_ _https://tinyurl.com/mtt5xsmv\\\_\\\\\\\_)\\\\_
 
 This implementation allows the highest current to yielding block to control the bus and provide its current value to the others. This value can then, in turn be used by other blocks to control their own current/voltage.
 
@@ -101,9 +101,9 @@ When connected in buck mode, the converter drives power from a high-voltage (up 
 
 _Twist board in buck mode_
 
-The source in the example above is a 40V PV panel which is connected to the high-side. Both legs are driven together, to maximize power transfer and minimize the current ripple. The load in the example is a 12V battery connected to the low-side. 
+The source in the example above is a 40V PV panel which is connected to the high-side. Both legs are driven together, to maximize power transfer and minimize the current ripple. The load in the example is a 12V battery connected to the low-side.
 
-Notice that to operate in DC mode, the converter has a special Neutral to Ground swich (TN_GND) which is active to allow the power to flow. 
+Notice that to operate in DC mode, the converter has a special Neutral to Ground swich (TN_GND) which is active to allow the power to flow.
 
 ### Boost mode
 
@@ -119,13 +119,13 @@ Notice that to operate in DC mode, the converter has a special Neutral to Ground
 
 ### Independent buck-boost mode
 
-Imagine you wish to connect two batteries in parallel. When connected in independent buck-boost mode, the converter drives power from a low-voltage (up to 80V) source to another low-voltage sink (up to 80V). The image below gives the example of a battery to battery connection. 
+Imagine you wish to connect two batteries in parallel. When connected in independent buck-boost mode, the converter drives power from a low-voltage (up to 80V) source to another low-voltage sink (up to 80V). The image below gives the example of a battery to battery connection.
 
 ![twist_board_independent_mode](uploads/ef0ba65614b180001c166bf0a8b13465/twist_board_independent_mode.png "Twist board in independent buck-boost mode")
 
 _Twist board in independent buck-boost mode_
 
-The source in the example above is a 40V PV panel which is connected to the low-side. Both legs are driven together, to maximize power transfer and minimize the current ripple. The load in the example is a 72V battery connected to the high-side.
+The battery connected to leg 1 in the example above is 24V and the battery connected to leg 2 is a 12V. Both legs are driven independently, to allow bi-directional power transfer. 
 
 Notice that to operate in DC mode, the converter has a special Neutral to Ground swich (TN_GND) which is active to allow the power to flow.
 
