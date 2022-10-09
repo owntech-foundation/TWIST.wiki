@@ -144,7 +144,8 @@ Notice that to operate in AC mode, the special Neutral to Ground swich (TN_GND) 
 ## The Measurement Block
 
 Power control requires accurate measurements. The TWIST board has 6 different measurements which allow full visibility of its power flow:
-|   Measurement | Sensor Technology | Sensibility | Signal Bandwidth | Component reference |
+
+|  Measurement | Sensor Technology | Sensibility | Signal Bandwidth | Component reference |
 |-------------|-------------------|-------------|------------------|---------------------|
 | Leg 1 Low-side Voltage | Voltage divider and isolation amplifier | +/- 80V | <span dir="">\~</span>kHz | R + AMC1100 + OPA316 |
 | Leg 1 Low-side Current | 1MHz +/- 20A Isolated Hall effect sensor | +/- 10A | 200kHz | ACS730 + OPA316 |
