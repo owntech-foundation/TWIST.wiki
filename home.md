@@ -1,5 +1,3 @@
-# TWIST Board Wiki
-
 The Twist board is the muscles of the OwnTech project. It can deliver up to 300 watts of power and operate between 10V to 100V, with bi-directional current flow. All of this flexibility means it is the perfect starting point for anyone willing to fast prototype or just learn power electronics.
 
 ![hands_on_TWIST](uploads/22ffee9dc80b09cca8f03ca47fd3468e/hands_on_TWIST.JPG "The Twist board - Power in your hands")
