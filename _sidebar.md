@@ -1,3 +1,3 @@
-- [Home](home)
-  - [Hardware Features](hardware-features)
-  - [Hardware Routing](hardware-routing)
+* [Home](home)
+  * [Hardware Features](hardware-features)
+  * [Hardware Routing](hardware-routing)
